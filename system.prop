@@ -20,6 +20,10 @@ DEVICE_PROVISIONED=1
 # Start in cdma mode
 ro.telephony.default_network=5
 
+# Skip /sys/power/wait_for_fb_* nodes and
+# force FB to be always on
+debug.sf.fb_always_on=1
+
 debug.sf.hw=0
 debug.egl.hw=0
 debug.composition.type=dyn

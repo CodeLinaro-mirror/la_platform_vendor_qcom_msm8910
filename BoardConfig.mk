@@ -2,12 +2,14 @@
 #
 # Product-specific compile-time definitions.
 #
-BUILD_TINY_ANDROID := true
 
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 
 -include vendor/qcom/proprietary/common/msm8910/BoardConfigVendor.mk
+
+#TODO: For bring-up only; disable QC display path
+TARGET_BYPASS_QCUI := true
 
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
 # to get rid of compilation error.
@@ -39,7 +41,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.hardware=qcom user_debug=31 vmalloc=400M maxcpus=2
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.hardware=qcom user_debug=31 maxcpus=2
 BOARD_KERNEL_SEPARATED_DT := true
 
 BOARD_EGL_CFG := device/qcom/$(TARGET_BOARD_PLATFORM)/egl.cfg
